@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YF_-_Pay</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #172033;
+    min-height: 100vh;
+}
+
+.app {
+    max-width: 480px;
+    margin: auto;
+    min-height: 100vh;
+    background: #ffffff;
+    padding-bottom: 90px;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #1769ff, #4f8cff);
+    color: white;
+    padding: 25px 20px 30px;
+    border-radius: 0 0 28px 28px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.notification {
+    background: rgba(255,255,255,.2);
+    border: none;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+.welcome {
+    margin-top: 28px;
+}
+
+.welcome small {
+    opacity: .85;
+}
+
+.welcome h2 {
+    margin-top: 6px;
+}
+
+/* Balance */
+.balance {
+    margin: -25px 18px 20px;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.09);
+}
+
+.balance-title {
+    color: #777;
+    font-size: 14px;
+}
+
+.balance-amount {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 8px 0 18px;
+}
+
+.balance-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.balance-actions button {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add {
+    background: #eaf1ff;
+    color: #1769ff;
+}
+
+.send {
+    background: #1769ff;
+    color: white;
+}
+
+/* Sections */
+.section {
+    padding: 0 18px;
+    margin-top: 25px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-title h3 {
+    font-size: 19px;
+}
+
+.section-title span {
+    color: #1769ff;
+    font-size: 13px;
+}
+
+/* Services */
+.services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.service {
+    border: 1px solid #edf0f5;
+    background: white;
+    border-radius: 16px;
+    padding: 13px 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.service:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,.06);
+}
+
+.icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto auto 8px;
+    font-size: 21px;
+    background: #eef4ff;
+}
+
+.service p {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Transactions */
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.transaction-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.transaction-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #eef4ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.transaction h4 {
+    font-size: 14px;
+}
+
+.transaction small {
+    color: #888;
+}
+
+.amount {
+    font-weight: bold;
+}
+
+.credit {
+    color: #16a05d;
+}
+
+.debit {
+    color: #e23b3b;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    height: 72px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+}
+
+.nav-item {
+    text-align: center;
+    color: #8992a3;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.nav-item div {
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+
+.nav-item.active {
+    color: #1769ff;
+    font-weight: bold;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 50;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 25px 25px 0 0;
+    padding: 25px 20px;
+}
+
+.modal-box h2 {
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.primary {
+    width: 100%;
+    border: none;
+    background: #1769ff;
+    color: white;
+    padding: 15px;
+    border-radius: 13px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.close {
+    float: right;
+    border: none;
+    background: #eee;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+/* Responsive */
+@media (min-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    .app {
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,.1);
+    }
+
+    .bottom-nav {
+        bottom: 20px;
+        border-radius: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="top">
+            <div class="logo">YF_-_Pay</div>
+            <button class="notification">🔔</button>
+        </div>
+
+        <div class="welcome">
+            <small>Welcome back</small>
+            <h2>Youssef 👋</h2>
+        </div>
+    </header>
+
+    <!-- Balance -->
+    <div class="balance">
+        <div class="balance-title">Available Balance</div>
+        <div class="balance-amount">$0.00</div>
+
+        <div class="balance-actions">
+            <button class="add" onclick="openModal('Add Money')">
+                + Add Money
+            </button>
+
+            <button class="send" onclick="openModal('Send Money')">
+                Send Money
+            </button>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section class="section">
+        <div class="section-title">
+            <h3>Services</h3>
+            <span>View All</span>
+        </div>
+
+        <div class="services">
+
+            <div class="service" onclick="openModal('Mobile Recharge')">
+                <div class="icon">📱</div>
+                <p>Mobile</p>
+            </div>
+
+            <div class="service" onclick="openModal('Internet')">
+                <div class="icon">🌐</div>
+                <p>Internet</p>
+            </div>
+
+            <div class="service" onclick="openModal('Electricity')">
+                <div class="icon">💡</div>
+                <p>Electricity</p>
+            </div>
+
+            <div class="service" onclick="openModal('Water')">
+                <div class="icon">💧</div>
+                <p>Water</p>
+            </div>
+
+            <div class="service" onclick="openModal('Landline')">
+                <div class="icon">☎️</div>
+                <p>Landline</p>
+            </div>
+
+            <div class="service" onclick="openModal('TV Services')">
+                <div class="icon">📺</div>
+                <p>TV</p>
+            </div>
+
+            <div class="service" onclick="openModal('Games')">
+                <div class="icon">🎮</div>
+                <p>Games</p>
+            </div>
+
+            <div class="service" onclick="openModal('Bills')">
+                <div class="icon">🧾</div>
+                <p>Bills</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="section">
+        <div class="section-title">
+            <h3>Quick Actions</h3>
+        </div>
+
+        <div class="services">
+
+            <div class="service" onclick="openModal('Fawry Services')">
+                <div class="icon">💳</div>
+                <p>Fawry</p>
+            </div>
+
+            <div class="service" onclick="openModal('Wallet')">
+                <div class="icon">👛</div>
+                <p>Wallet</p>
+            </div>
+
+            <div class="service" onclick="openModal('Gift Cards')">
+                <div class="icon">🎁</div>
+                <p>Gift Cards</p>
+            </div>
+
+            <div class="service" onclick="openModal('More Services')">
+                <div class="icon">➕</div>
+                <p>More</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Transactions -->
+    <section class="section">
+        <div class="section-title">
+            <h3>Recent Transactions</h3>
+            <span>See All</span>
+        </div>
+
+        <div class="transaction">
+            <div class="transaction-left">
+                <div class="transaction-icon">📱</div>
+                <div>
+                    <h4>Mobile Recharge</h4>
+                    <small>No transactions yet</small>
+                </div>
+            </div>
+            <div class="amount debit">$0.00</div>
+        </div>
+
+        <div class="transaction">
+            <div class="transaction-left">
+                <div class="transaction-icon">💳</div>
+                <div>
+                    <h4>Payment</h4>
+                    <small>Ready to use</small>
+                </div>
+            </div>
+            <div class="amount">$0.00</div>
+        </div>
+    </section>
+
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+
+    <div class="nav-item active">
+        <div>⌂</div>
+        Home
+    </div>
+
+    <div class="nav-item">
+        <div>▦</div>
+        Services
+    </div>
+
+    <div class="nav-item">
+        <div>↔</div>
+        Transactions
+    </div>
+
+    <div class="nav-item">
+        <div>👤</div>
+        Profile
+    </div>
+
+</nav>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModal()">✕</button>
+
+        <h2 id="modalTitle">Service</h2>
+
+        <p>
+            This service is currently available in demo mode.
+        </p>
+
+        <input
+            class="input"
+            type="text"
+            placeholder="Enter phone number or account number"
+        >
+
+        <input
+            class="input"
+            type="number"
+            placeholder="Enter amount"
+        >
+
+        <button class="primary" onclick="demoAction()">
+            Continue
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function openModal(title) {
+    document.getElementById("modalTitle").innerText = title;
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+function demoAction() {
+    alert("This feature is currently in demo mode.");
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("modal");
+
+    if (event.target === modal) {
+        closeModal();
+    }
+};
+
+</script>
+
+</body>
+</html>
